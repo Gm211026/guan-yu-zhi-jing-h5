@@ -282,13 +282,15 @@ body {
   align-items: center;
   box-shadow: 0 2px 8px rgba(0,0,0,0.05);
   cursor: pointer;
+  gap: 12px;
 }
 .knowledge-img {
   width: 80px;
   height: 80px;
   border-radius: 8px;
-  background: #eee;
-  margin-right: 12px;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
 }
 .knowledge-info h3 {
   font-size: 16px;
@@ -388,6 +390,22 @@ body {
   padding: 16px;
   margin-bottom: 12px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  position: relative;
+}
+.record-delete-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #ff4d4f;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.record-delete-btn:hover {
+  background: #ff7875;
 }
 .record-header {
   display: flex;
@@ -599,34 +617,34 @@ body {
     鸟类科普小课堂
   </div>
   <div class="knowledge-list">
-    <div class="knowledge-card" onclick="openDetail('白鹭')">
-      <div class="knowledge-img"></div>
-      <div class="knowledge-info">
-        <h3>白鹭</h3>
-        <p>国家二级保护动物，中型涉禽，栖息于水域岸边，是生态环境的重要指示物种。</p>
-      </div>
-    </div>
-    <div class="knowledge-card" onclick="openDetail('白鹇')">
-      <div class="knowledge-img"></div>
-      <div class="knowledge-info">
-        <h3>白鹇</h3>
-        <p>国家二级保护动物，大型鸡类，栖息于常绿阔叶林，是中国传统的观赏鸟类。</p>
-      </div>
-    </div>
-    <div class="knowledge-card" onclick="openDetail('朱鹮')">
-      <div class="knowledge-img"></div>
-      <div class="knowledge-info">
-        <h3>朱鹮</h3>
-        <p>国家一级保护动物，被誉为“东方宝石”，是世界濒危鸟类保护的旗舰物种。</p>
-      </div>
-    </div>
-    <div class="knowledge-card" onclick="openDetail('红嘴鸥')">
-      <div class="knowledge-img"></div>
-      <div class="knowledge-info">
-        <h3>红嘴鸥</h3>
-        <p>中型水鸟，每年冬季迁徙到昆明滇池越冬，是昆明的城市名片，深受市民喜爱。</p>
-      </div>
-    </div>
+<div class="knowledge-card" onclick="openDetail('白鹭')">
+  <div class="knowledge-img" style="background-image: url('./images/bailu.jpg');background-size: cover;background-position: center;"></div>
+  <div class="knowledge-info">
+    <h3>白鹭</h3>
+    <p>国家二级保护动物，中型涉禽，栖息于水域岸边，是生态环境的重要指示物种。</p>
+  </div>
+</div>
+<div class="knowledge-card" onclick="openDetail('白鹇')">
+  <div class="knowledge-img" style="background-image: url('./images/baixian.jpg');background-size: cover;background-position: center;"></div>
+  <div class="knowledge-info">
+    <h3>白鹇</h3>
+    <p>国家二级保护动物，大型鸡类，栖息于常绿阔叶林，是中国传统的观赏鸟类。</p>
+  </div>
+</div>
+<div class="knowledge-card" onclick="openDetail('朱鹮')">
+  <div class="knowledge-img" style="background-image: url('./images/zhuhuan.jpg');background-size: cover;background-position: center;"></div>
+  <div class="knowledge-info">
+    <h3>朱鹮</h3>
+    <p>国家一级保护动物，被誉为东方宝石，是世界濒危鸟类保护的旗舰物种。</p>
+  </div>
+</div>
+<div class="knowledge-card" onclick="openDetail('红嘴鸥')">
+  <div class="knowledge-img" style="background-image: url('./images/hongzuiou.jpg');background-size: cover;background-position: center;"></div>
+  <div class="knowledge-info">
+    <h3>红嘴鸥</h3>
+    <p>中型水鸟，每年冬季迁徙到昆明滇池越冬，是昆明的城市名片。</p>
+  </div>
+</div>
   </div>
 </div>
 
@@ -649,16 +667,16 @@ body {
     
     <div class="detail-section">
       <h4>生活习性</h4>
-      <p id="detail-habit">白鹭喜集群活动，常成3-5只或10余只的小群活动于水边浅水处，晚上在栖息地集成数十、数百甚至上千只的大群。性胆小，很远见人即飞。</p>
+      <p id="detail-habit">白鹭喜集群活动，常成3-5只或10余只的小群活动于水边浅水处。</p>
     </div>
     
     <div class="detail-section">
       <h4>保护现状</h4>
-      <p id="detail-protect">白鹭被列入中国《国家重点保护野生动物名录》二级，同时列入《世界自然保护联盟》濒危物种红色名录无危物种，是生态环境质量的重要指示物种。</p>
+      <p id="detail-protect">国家二级保护动物。</p>
     </div>
     
     <div class="btn-group">
-      <button class="btn btn-primary" onclick="switchPage('page-record')">添加观鸟记录</button>
+      <button class="btn btn-primary" onclick="saveFromDetail()">添加观鸟记录</button>
       <button class="btn btn-outline" onclick="shareCurrentBird()">分享给好友</button>
     </div>
   </div>
@@ -719,7 +737,7 @@ body {
       </div>
       <div class="menu-arrow">›</div>
     </div>
-    <div class="menu-list-item">
+    <div class="menu-list-item" onclick="switchPage('page-user')">
       <div class="menu-left">
         <div class="menu-list-icon">⚙️</div>
         <div class="menu-list-text">设置</div>
@@ -786,29 +804,29 @@ let currentDetailImageUrl = "";
 const birdData = {
   "白鹭": {
     tag: "国家二级保护动物",
-    intro: "白鹭是中型涉禽，栖息于湖泊、稻田、湿地，主要捕食小鱼虾，是生态环境的重要指示物种。",
-    habit: "喜欢成群栖息，性格胆小，飞行姿态优雅。",
-    protect: "被列入国家二级保护动物，禁止私自捕捉。"
+    intro: "白鹭是中型涉禽，通体羽毛洁白如雪，体态修长优雅。",
+    habit: "它们广泛分布于湿地、浅滩、湖泊，以鱼虾为食。",
+    protect: "国家二级保护动物，禁止私自捕捉。"
   },
-  "杜鹃鸟": { tag: "三有保护动物", intro: "杜鹃鸟又称布谷鸟，叫声清脆响亮，以昆虫为食，是著名的农林益鸟。", habit: "不筑巢，习惯将蛋产在其他鸟巢中孵化。", protect: "属于三有保护动物，受法律保护。" },
-  "红嘴鸥": { tag: "三有保护动物", intro: "红嘴鸥是昆明标志性越冬鸟类，嘴红色，身体雪白，每年冬季大量聚集滇池。", habit: "喜欢亲近人类，常在人群旁觅食。", protect: "三有保护动物，禁止伤害。" },
-  "白鹇": { tag: "国家二级保护动物", intro: "白鹇又称银鸡，雄鸟羽毛洁白飘逸，是中国传统名贵观赏鸟。", habit: "栖息在深山密林，性格机警。", protect: "国家二级保护动物。" },
-  "朱鹮": { tag: "国家一级保护动物", intro: "朱鹮被誉为东方宝石，曾濒临灭绝，是世界级珍稀鸟类。", habit: "栖息于高大乔木，喜欢在湿地觅食。", protect: "国家一级保护动物，严禁捕捉。" },
-  "喜鹊": { tag: "三有保护动物", intro: "喜鹊全身黑白，叫声响亮，民间视为吉祥鸟。", habit: "适应力极强，城市、乡村、森林都能生存。", protect: "三有保护动物。" },
-  "麻雀": { tag: "三有保护动物", intro: "最常见的小型鸟类，体型小巧，群居生活。", habit: "喜欢在人类居住环境活动。", protect: "三有保护动物。" },
-  "戴胜": { tag: "三有保护动物", intro: "头顶羽冠如扇，外形独特，是著名的益鸟。", habit: "喜欢在草地觅食昆虫，性格温顺。", protect: "三有保护动物。" },
-  "雉鸡": { tag: "三有保护动物", intro: "又称野鸡，雄鸟羽毛色彩艳丽，尾羽很长。", habit: "栖息在山林、灌木丛。", protect: "三有保护动物。" },
-  "八哥": { tag: "三有保护动物", intro: "通体黑色，能模仿人语和其他鸟类叫声。", habit: "喜欢集群活动，食性杂。", protect: "三有保护动物。" },
-  "画眉": { tag: "三有保护动物", intro: "叫声婉转动听，是中国传统名鸟。", habit: "栖息于灌木丛，性格活泼。", protect: "三有保护动物。" },
-  "百灵": { tag: "三有保护动物", intro: "草原代表性鸣禽，叫声清脆优美。", habit: "善于高飞鸣唱。", protect: "三有保护动物。" },
-  "啄木鸟": { tag: "三有保护动物", intro: "森林医生，以树干中的害虫为食。", habit: "善于攀爬树木，用嘴敲击树干觅食。", protect: "三有保护动物。" },
-  "猫头鹰": { tag: "国家二级保护动物", intro: "夜行性猛禽，专捕食老鼠，是农田卫士。", habit: "昼伏夜出，视觉听觉极其敏锐。", protect: "国家二级保护动物。" },
-  "老鹰": { tag: "国家二级保护动物", intro: "天空霸主，肉食性猛禽，视觉极佳。", habit: "高空盘旋捕猎，性情凶猛。", protect: "国家二级保护动物。" },
-  "鸽子": { tag: "常见鸟类", intro: "城市常见鸟类，性情温顺，被人类驯化数千年。", habit: "喜欢群居，记忆力强。", protect: "无危，常见。" },
-  "斑鸠": { tag: "三有保护动物", intro: "体型像鸽子，羽毛褐色，叫声低沉。", habit: "常在地面觅食，性格安静。", protect: "三有保护动物。" },
-  "鸳鸯": { tag: "国家二级保护动物", intro: "雌雄异色，雄鸟色彩华丽，象征爱情。", habit: "栖息于湖泊、溪流。", protect: "国家二级保护动物。" },
-  "翠鸟": { tag: "三有保护动物", intro: "翠鸟体型小巧，羽毛色彩鲜艳，嘴部细长尖锐，擅长捕鱼，是常见的小型益鸟。", habit: "常停在水边树枝或岩石上伺机捕鱼，飞行速度快，叫声清脆。", protect: "属于三有保护动物，被列入国家保护的有益的陆生野生动物名录。" },
-  "黄鹂": { tag: "三有保护动物", intro: "通体金黄，叫声悦耳，是著名观赏鸣禽。", habit: "栖息于高大乔木，食昆虫。", protect: "三有保护动物。" }
+  "杜鹃鸟": { tag: "三有保护动物", intro: "杜鹃鸟又称布谷鸟，叫声清脆响亮。", habit: "巢寄生鸟类，不筑巢。", protect: "三有保护动物。" },
+  "红嘴鸥": { tag: "三有保护动物", intro: "红嘴鸥是昆明标志性越冬鸟类。", habit: "冬季大量聚集滇池。", protect: "三有保护动物。" },
+  "白鹇": { tag: "国家二级保护动物", intro: "白鹇又称银鸡，雄鸟羽毛洁白飘逸。", habit: "栖息在深山密林。", protect: "国家二级保护动物。" },
+  "朱鹮": { tag: "国家一级保护动物", intro: "朱鹮被誉为东方宝石，世界级珍稀鸟类。", habit: "栖息于高大乔木。", protect: "国家一级保护动物。" },
+  "喜鹊": { tag: "三有保护动物", intro: "喜鹊全身黑白，民间视为吉祥鸟。", habit: "适应力极强，城市乡村都能生存。", protect: "三有保护动物。" },
+  "麻雀": { tag: "三有保护动物", intro: "最常见的小型鸟类，群居生活。", habit: "喜欢在人类居住环境活动。", protect: "三有保护动物。" },
+  "戴胜": { tag: "三有保护动物", intro: "头顶羽冠如扇，外形独特。", habit: "喜欢在草地觅食昆虫。", protect: "三有保护动物。" },
+  "雉鸡": { tag: "三有保护动物", intro: "又称野鸡，雄鸟羽毛艳丽。", habit: "栖息在山林、灌木丛。", protect: "三有保护动物。" },
+  "八哥": { tag: "三有保护动物", intro: "通体黑色，能模仿人语。", habit: "喜欢集群活动，食性杂。", protect: "三有保护动物。" },
+  "画眉": { tag: "国家二级保护动物", intro: "叫声婉转动听，传统名鸟。", habit: "栖息于灌木丛，性格活泼。", protect: "国家二级保护动物。" },
+  "百灵": { tag: "国家二级保护动物", intro: "草原鸣禽，叫声优美。", habit: "善于高飞鸣唱。", protect: "国家二级保护动物。" },
+  "啄木鸟": { tag: "国家二级保护动物", intro: "森林医生，捕食树干害虫。", habit: "善于攀爬树木。", protect: "国家二级保护动物。" },
+  "猫头鹰": { tag: "国家二级保护动物", intro: "夜行性猛禽，专捕食老鼠。", habit: "昼伏夜出，视觉听觉敏锐。", protect: "国家二级保护动物。" },
+  "老鹰": { tag: "国家二级保护动物", intro: "天空霸主，肉食性猛禽。", habit: "高空盘旋捕猎。", protect: "国家二级保护动物。" },
+  "鸽子": { tag: "常见鸟类", intro: "城市常见鸟类，性情温顺。", habit: "喜欢群居，记忆力强。", protect: "无危。" },
+  "斑鸠": { tag: "三有保护动物", intro: "体型像鸽子，羽毛褐色。", habit: "常在地面觅食，性格安静。", protect: "三有保护动物。" },
+  "鸳鸯": { tag: "国家二级保护动物", intro: "雌雄异色，象征爱情。", habit: "栖息于湖泊、溪流。", protect: "国家二级保护动物。" },
+  "翠鸟": { tag: "三有保护动物", intro: "羽毛鲜艳，擅长捕鱼。", habit: "常停在水边伺机捕鱼。", protect: "三有保护动物。" },
+  "黄鹂": { tag: "三有保护动物", intro: "通体金黄，叫声悦耳。", habit: "栖息于高大乔木。", protect: "三有保护动物。" }
 };
 
 function showResult() {
@@ -870,6 +888,7 @@ function openDetail(birdName, imageUrl = "") {
 }
 
 function filterRecord(){document.querySelectorAll('.filter-tag').forEach(x=>x.classList.remove('active'));if(event)event.target.classList.add('active');}
+
 function saveRecord(btn) {
   try {
     const card = btn.closest('.multi-result-card');
@@ -886,57 +905,109 @@ function saveRecord(btn) {
   } catch (e) { alert('保存失败'); }
 }
 
-function clearAllRecords(){
-  if(!confirm('确定要清空所有观鸟记录吗？此操作不可恢复！')) return;
-  localStorage.removeItem('myBirdRecords');
-  renderMyRecords();
-  alert('已清空所有记录');
+// ==============================================
+// ✅ 详情页添加观鸟记录（自动跳转）
+// ==============================================
+function saveFromDetail() {
+  const birdName = document.getElementById('detail-title').textContent;
+  const tag = document.getElementById('detail-tag').textContent;
+  const imgUrl = currentDetailImageUrl || document.getElementById('detail-img').src;
+  const time = new Date().toLocaleString();
+  const newRecord = { birdName, tag, imgUrl, time, location: "云南观测点" };
+
+  let records = JSON.parse(localStorage.getItem('myBirdRecords') || '[]');
+  records.unshift(newRecord);
+  localStorage.setItem('myBirdRecords', JSON.stringify(records));
+  
+  alert('✅ 已添加到观鸟记录！');
+  switchPage('page-record');
 }
 
+// ==============================================
+// ✅ 分享给好友（生成链接）
+// ==============================================
+function shareCurrentBird() {
+  const birdName = document.getElementById('detail-title').textContent;
+  const shareUrl = window.location.origin + window.location.pathname + "#" + birdName;
+  alert("分享链接：\n" + shareUrl + "\n\n已复制到剪贴板！");
+  
+  // 自动复制链接
+  const input = document.createElement('input');
+  input.value = shareUrl;
+  document.body.appendChild(input);
+  input.select();
+  document.execCommand('copy');
+  document.body.removeChild(input);
+}
+
+// ==============================================
+// ✅ 记录列表 + 删除功能
+// ==============================================
 function renderMyRecords() {
   const list = document.getElementById('record-list-container');
   const records = JSON.parse(localStorage.getItem('myBirdRecords') || '[]');
-  if (records.length === 0) { list.innerHTML = `<div style="text-align:center;padding:50px;color:#999;">暂无记录</div>`; document.getElementById('stat-records').innerText = 0; document.getElementById('stat-birds').innerText = 0; return; }
+
+  if (records.length === 0) {
+    list.innerHTML = `<div style="text-align:center;padding:40px;color:#999;">暂无观鸟记录</div>`;
+    document.getElementById('stat-records').innerText = 0;
+    document.getElementById('stat-birds').innerText = 0;
+    return;
+  }
+
   list.innerHTML = '';
   let uniqueBirds = new Set();
-  records.forEach(r => {
+
+  records.forEach((r, index) => {
     uniqueBirds.add(r.birdName);
-    list.innerHTML += `<div class="record-card"><div class="record-header"><div class="record-bird"><div class="record-bird-img" style="background-image:url('${r.imgUrl}');background-size:cover"></div><div class="record-bird-info"><h3>${r.birdName}</h3><p>${r.tag}</p></div></div><div class="record-time">${r.time}</div></div><div class="record-location">📍 ${r.location}</div><div class="record-desc">AI识别成功，已自动保存</div></div>`;
+    list.innerHTML += `
+      <div class="record-card">
+        <button class="record-delete-btn" onclick="deleteRecord(${index})">删除</button>
+        <div class="record-header">
+          <div class="record-bird">
+            <div class="record-bird-img" style="background-image:url('${r.imgUrl}');background-size:cover"></div>
+            <div class="record-bird-info">
+              <h3>${r.birdName}</h3>
+              <p>${r.tag}</p>
+            </div>
+          </div>
+          <div class="record-time">${r.time}</div>
+        </div>
+        <div class="record-location">📍 ${r.location}</div>
+        <div class="record-desc">AI识别成功，已保存</div>
+      </div>
+    `;
   });
+
   document.getElementById('stat-records').innerText = records.length;
   document.getElementById('stat-birds').innerText = uniqueBirds.size;
 }
 
-// 分享功能（公众号适配）
+function deleteRecord(index) {
+  if (!confirm('确定删除这条记录？')) return;
+  let records = JSON.parse(localStorage.getItem('myBirdRecords') || '[]');
+  records.splice(index, 1);
+  localStorage.setItem('myBirdRecords', JSON.stringify(records));
+  renderMyRecords();
+}
+
 function shareCurrentBird() {
   const birdName = document.getElementById('detail-title').textContent;
-  const birdTag = document.getElementById('detail-tag').textContent;
   const birdIntro = document.getElementById('detail-intro').textContent;
-  const shareUrl = window.location.href;
-  const shareText = `我在观羽智境发现了一只${birdName}（${birdTag}）！\n\n${birdIntro}\n\n查看详情：${shareUrl}`;
-  
-  if (navigator.share) {
-    navigator.share({ title: `观羽智境 - ${birdName}`, text: shareText, url: shareUrl })
-      .then(() => alert('✅ 分享成功！'))
-      .catch(() => copyShareLink(shareText));
-  } else {
-    copyShareLink(shareText);
-  }
-}
 
-function copyShareLink(text) {
-  navigator.clipboard.writeText(text).then(() => {
-    alert('✅ 分享内容已复制！发给好友即可');
-  }).catch(() => {
-    prompt('复制分享内容：', text);
-  });
-}
+  const shareText = `我在【观羽智境】发现了一种鸟类：\n\n📌 ${birdName}\n📖 ${birdIntro.substring(0, 30)}...\n\n👇 打开链接查看详情`;
+  const baseUrl = "https://你的用户名.github.io/bird-app/"; 
+  const shareUrl = baseUrl + "#" + encodeURIComponent(birdName);
 
-// 页面加载初始化（修复格式错误）
-window.onload = function() {
-  pageHistory = ['page-home'];
-  renderMyRecords();
-};
+  const fullShareContent = shareText + "\n" + shareUrl;
+  const input = document.createElement('textarea');
+  input.value = fullShareContent;
+  document.body.appendChild(input);
+  input.select();
+  document.execCommand('copy');
+  document.body.removeChild(input);
+
+  alert("分享内容已复制到剪贴板！\n\n发给好友后，在微信/浏览器中打开链接即可查看～");
+}
 </script>
 </body>
 </html>
