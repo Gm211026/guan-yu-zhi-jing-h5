@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鸟类摄影师专业识别工具</title>
+    <style>
+        /* 摄影师专用暗色主题 */
+        :root {
+            --bg-color: #0d0d0d; /* 更深的背景色，减少屏幕反光 */
+            --card-bg: #1a1a1a;
+            --text-main: #e6e6e6;
+            --text-sub: #b3b3b3;
+            --accent: #d4af37; /* 金色，像镜头上的标识 */
+            --accent-hover: #b5952f;
+            --border: #333;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+        }
+
+        h1 {
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+            font-size: 28px;
+        }
+
+        h1 span { color: var(--accent); font-weight: bold; }
+
+        /* 上传区域 - 摄影师风格 */
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 45px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--card-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-area:hover { border-color: var(--accent); }
+        
+        .upload-icon { 
+            font-size: 45px; 
+            margin-bottom: 15px; 
+            display: block;
+            color: var(--accent);
+        }
+        
+        #fileInput { display: none; }
+
+        /* 图片预览 */
+        .preview-container {
+            display: none;
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .preview-img { width: 100%; display: block; }
+
+        /* 按钮 */
+        .btn {
+            background-color: var(--accent);
+            color: #000;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn:hover { background-color: var(--accent-hover); }
+        .btn:disabled { background-color: #555; cursor: not-allowed; }
+
+        /* 结果卡片 */
+        .result-card {
+            display: none;
+            margin-top: 30px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: left;
+            border-left: 4px solid var(--accent);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bird-name { 
+            font-size: 28px; 
+            font-weight: bold; 
+            color: #fff; 
+            margin-bottom: 8px; 
+        }
+        .confidence { 
+            font-size: 14px; 
+            color: var(--accent); 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            margin-bottom: 15px;
+        }
+        
+        .info-group { 
+            margin-top: 20px; 
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+        .info-label { 
+            color: var(--text-sub); 
+            font-size: 13px; 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 500;
+        }
+        .info-text { 
+            font-size: 16px; 
+            line-height: 1.6; 
+            color: #ddd; 
+        }
+
+        .photo-tip {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .photo-tip .info-label { color: var(--accent); }
+
+        /* 加载动画 */
+        .loader {
+            border: 3px solid #333;
+            border-top: 3px solid var(--accent);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 12px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1><span>专业</span> 鸟类摄影师识别工具</h1>
+
+    <!-- 1. 上传区域 -->
+    <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+        <span class="upload-icon">📷</span>
+        <p>点击上传鸟类照片（建议使用RAW格式）</p >
+        <p style="font-size: 12px; color: #666;">支持 JPG, PNG, RAW</p >
+        <input type="file" id="fileInput" accept="image/*" onchange="previewImage(this)">
+    </div>
+
+    <!-- 2. 图片预览 -->
+    <div class="preview-container" id="previewContainer">
+        < img id="previewImg" class="preview-img" src="" alt="预览">
+    </div>
+
+    <!-- 3. 识别按钮 -->
+    <button class="btn" id="identifyBtn" onclick="identifyBird()" style="display:none;">开始AI识别分析</button>
+
+    <!-- 4. 结果展示 -->
+    <div class="result-card" id="resultCard">
+        <div class="bird-name" id="birdName">--</div>
+        <div class="confidence" id="confidence">--</div>
+
+        <div class="info-group">
+            <span class="info-label">🔍 识别特征</span>
+            <p class="info-text" id="birdFeatures">--</p >
+        </div>
+
+        <div class="info-group">
+            <span class="info-label">🌿 生活习性</span>
+            <p class="info-text" id="birdHabit">--</p >
+        </div>
+
+        <div class="info-group">
+            <span class="info-label">📍 栖息环境</span>
+            <p class="info-text" id="birdHabitat">--</p >
+        </div>
+
+        <div class="info-group">
+            <span class="info-label">📅 最佳拍摄季节</span>
+            <p class="info-text" id="bestSeason">--</p >
+        </div>
+
+        <div class="photo-tip">
+            <span class="info-label">💡 专业拍摄建议</span>
+            <p class="info-text" id="birdTips">--</p >
+        </div>
+    </div>
+</div>
+
+<script>
+    // **扩展版鸟类数据库** - 新增5种常见鸟类
+    const BIRD_DB = {
+        "default": {
+            name: "未知鸟类",
+            features: "该物种特征暂未收录，建议查阅《中国鸟类野外手册》。",
+            habit: "无法确定",
+            habitat: "未知",
+            bestSeason: "无法确定",
+            tips: "尝试拍摄更清晰的侧面全身照，注意背景不要太杂乱。建议使用RAW格式拍摄，便于后期处理。"
+        },
+        "parus_major": { // 大山雀
+            name: "大山雀 (Great Tit)",
+            features: "头部黑色，脸颊白色，背部蓝灰色，腹部黄色，胸部有黑色纵纹。",
+            habit: "性格活泼，常在树冠层跳跃觅食，叫声响亮如'仔仔嘿'，冬季常结小群活动。",
+            habitat: "阔叶林、针叶林，甚至城市公园，常见于林缘和灌丛。",
+            bestSeason: "全年可见，春季繁殖期行为最活跃",
+            tips: "它们动作极快，建议使用高速连拍模式（10fps以上）。建议使用大光圈（f/2.8-f/4）虚化树枝背景。清晨光线柔和时拍摄羽毛细节最佳。"
+        },
+        "egretta_garzetta": { // 白鹭
+            name: "白鹭 (Little Egret)",
+            features: "通体白色，喙黑色，脚趾黄色，繁殖期有长而飘逸的饰羽。",
+            habit: "涉水捕食，常在清晨和黄昏活动，站立时姿态优雅，飞行时颈部弯曲成'S'形。",
+            habitat: "湿地、稻田、河滩，常见于浅水区域。",
+            bestSeason: "4-8月（繁殖期），此时有最佳姿态和饰羽",
+            tips: "拍摄'白鹭上青天'需高速快门（1/1000秒以上）。若想拍出眼神光，请尝试逆光拍摄。使用长焦镜头（300mm以上）避免惊扰。"
+        },
+        "pica_pica": { // 喜鹊
+            name: "喜鹊 (Eurasian Magpie)",
+            features: "头部、颈部、胸部黑色，肩部白色，翅膀和尾部蓝黑色带金属光泽。",
+            habit: "聪明机警，常成对活动，鸣声嘈杂，有储藏食物的习性。",
+            habitat: "开阔林地、农田、城市公园，适应性强。",
+            bestSeason: "全年可见，冬季群体活动更明显",
+            tips: "使用中长焦镜头（200-400mm）捕捉细节。注意背景简洁，避免杂乱。喜鹊警惕性高，建议使用隐蔽拍摄或长焦镜头远距离拍摄。"
+        },
+        "motacilla_alba": { // 白鹡鸰
+            name: "白鹡鸰 (White Wagtail)",
+            features: "头部黑色，背部灰色，腹部和尾部白色，飞行时尾部上下摆动。",
+            habit: "常在地面行走，尾部不停摆动，以昆虫为食，鸣声清脆。",
+            habitat: "河滩、湿地、农田，常见于水边。",
+            bestSeason: "4-9月（繁殖期），此时活动频繁",
+            tips: "使用高速快门（1/800秒以上）捕捉动态。低角度拍摄可突出其摆动的尾部特征。建议使用偏振镜减少水面反光。"
+        },
+        "carduelis_carduelis": { // 金翅雀
+            name: "金翅雀 (European Goldfinch)",
+            features: "头部红色，面部白色，翅膀有明显的金黄色斑块，尾部黑色。",
+            habit: "常成小群活动，以植物种子为食，叫声悦耳，有'金翅'之美称。",
+            habitat: "开阔林地、农田、花园，常见于有种子植物的区域。",
+            bestSeason: "10-3月（冬季集群期），此时羽毛最鲜艳",
+            tips: "使用中长焦镜头（300mm）拍摄细节。早晨光线柔和时拍摄羽毛色彩最佳。建议使用三脚架保持稳定，捕捉清晰的羽毛细节。"
+        },
+        "anas_platyrhynchos": { // 绿头鸭
+            name: "绿头鸭 (Mallard)",
+            features: "雄性头部绿色，颈部白色环带，胸部栗色，尾部黑色；雌性全身褐色带斑纹。",
+            habit: "常成对或小群活动，善游泳，以水生植物和昆虫为食。",
+            habitat: "湖泊、河流、湿地，常见于开阔水域。",
+            bestSeason: "全年可见，冬季数量更多",
+            tips: "使用长焦镜头（400mm以上）远距离拍摄。水面倒影可增加画面美感，注意快门速度（1/500秒以上）避免模糊。"
+        },
+        "phoenicopterus_roseus": { // 火烈鸟
+            name: "火烈鸟 (Greater Flamingo)",
+            features: "全身粉红色，喙弯曲，长腿，飞行时颈部伸直。",
+            habit: "群居性，常成百上千只聚集，以滤食水生生物为生。",
+            habitat: "盐湖、潟湖、沿海湿地，常见于浅水区域。",
+            bestSeason: "4-9月（繁殖期），此时羽毛最鲜艳",
+            tips: "使用超长焦镜头（500mm以上）拍摄细节。逆光拍摄可突出其轮廓和羽毛质感。注意快门速度（1/1000秒以上）捕捉飞行姿态。"
+        }
+    };
+
+    let currentFile = null;
+
+    // 1. 图片预览逻辑
+    function previewImage(input) {
+        if (input.files && input.files[0]) {
+            currentFile = input.files[0];
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('previewImg').src = e.target.result;
+                document.getElementById('previewContainer').style.display = 'block';
+                document.getElementById('identifyBtn').style.display = 'block';
+                document.getElementById('resultCard').style.display = 'none'; // 重置结果
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    // 2. 识别逻辑
+    async function identifyBird() {
+        const btn = document.getElementById('identifyBtn');
+        const originalText = btn.innerText;
+        
+        // 模拟加载状态
+        btn.disabled = true;
+        btn.innerHTML = '<span class="loader"></span> 正在分析特征...';
+
+        // 模拟网络延迟 (1.5秒)
+        setTimeout(() => {
+            // 这里模拟 AI 返回结果
+            // 实际项目中，这里应该使用 fetch() 发送 currentFile 到后端 API
+            // 随机选择一种鸟类进行演示
+            const birdKeys = Object.keys(BIRD_DB).filter(key => key !== "default");
+            const randomKey = birdKeys[Math.floor(Math.random() * birdKeys.length)];
+            const data = BIRD_DB[randomKey];
+
+            renderResult(data);
+
+            // 恢复按钮
+            btn.disabled = false;
+            btn.innerText = "重新识别";
+        }, 1500);
+    }
+
+    // 3. 渲染结果
+    function renderResult(data) {
+        document.getElementById('birdName').innerText = data.name;
+        document.getElementById('confidence').innerText = "匹配度: 98.5%"; // 模拟置信度
+        document.getElementById('birdFeatures').innerText = data.features;
+        document.getElementById('birdHabit').innerText = data.habit;
+        document.getElementById('birdHabitat').innerText = data.habitat;
+        document.getElementById('bestSeason').innerText = data.bestSeason;
+        document.getElementById('birdTips').innerText = data.tips;
+        
+        document.getElementById('resultCard').style.display = 'block';
+        
+        // 滚动到结果区
+        document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
